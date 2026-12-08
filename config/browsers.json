@@ -1,7 +1,27 @@
 {
   "chrome": {
-    "default": "158.0",
+    "default": "159.0",
     "versions": {
+      "159.0": {
+        "image": "qaguru/webdriver-chrome:159",
+        "port": "4444",
+        "path": "/",
+        "shmSize": 2147483648,
+        "tmpfs": {
+          "/tmp": "size=512m"
+        },
+        "hosts": ["host.docker.internal:host-gateway"]
+      },
+      "159.0-min": {
+        "image": "qaguru/webdriver-chrome:159-min",
+        "port": "4444",
+        "path": "/",
+        "shmSize": 2147483648,
+        "tmpfs": {
+          "/tmp": "size=512m"
+        },
+        "hosts": ["host.docker.internal:host-gateway"]
+      },
       "158.0": {
         "image": "qaguru/webdriver-chrome:158",
         "port": "4444",
@@ -14,26 +34,6 @@
       },
       "158.0-min": {
         "image": "qaguru/webdriver-chrome:158-min",
-        "port": "4444",
-        "path": "/",
-        "shmSize": 2147483648,
-        "tmpfs": {
-          "/tmp": "size=512m"
-        },
-        "hosts": ["host.docker.internal:host-gateway"]
-      },
-      "157.0": {
-        "image": "qaguru/webdriver-chrome:157",
-        "port": "4444",
-        "path": "/",
-        "shmSize": 2147483648,
-        "tmpfs": {
-          "/tmp": "size=512m"
-        },
-        "hosts": ["host.docker.internal:host-gateway"]
-      },
-      "157.0-min": {
-        "image": "qaguru/webdriver-chrome:157-min",
         "port": "4444",
         "path": "/",
         "shmSize": 2147483648,
@@ -65,8 +65,28 @@
     }
   },
   "firefox": {
-    "default": "161.0",
+    "default": "162.0",
     "versions": {
+      "162.0": {
+        "image": "qaguru/webdriver-firefox:162",
+        "port": "4444",
+        "path": "/",
+        "shmSize": 2147483648,
+        "tmpfs": {
+          "/tmp": "size=512m"
+        },
+        "hosts": ["host.docker.internal:host-gateway"]
+      },
+      "162.0-min": {
+        "image": "qaguru/webdriver-firefox:162-min",
+        "port": "4444",
+        "path": "/",
+        "shmSize": 2147483648,
+        "tmpfs": {
+          "/tmp": "size=512m"
+        },
+        "hosts": ["host.docker.internal:host-gateway"]
+      },
       "161.0": {
         "image": "qaguru/webdriver-firefox:161",
         "port": "4444",
@@ -79,26 +99,6 @@
       },
       "161.0-min": {
         "image": "qaguru/webdriver-firefox:161-min",
-        "port": "4444",
-        "path": "/",
-        "shmSize": 2147483648,
-        "tmpfs": {
-          "/tmp": "size=512m"
-        },
-        "hosts": ["host.docker.internal:host-gateway"]
-      },
-      "160.0": {
-        "image": "qaguru/webdriver-firefox:160",
-        "port": "4444",
-        "path": "/",
-        "shmSize": 2147483648,
-        "tmpfs": {
-          "/tmp": "size=512m"
-        },
-        "hosts": ["host.docker.internal:host-gateway"]
-      },
-      "160.0-min": {
-        "image": "qaguru/webdriver-firefox:160-min",
         "port": "4444",
         "path": "/",
         "shmSize": 2147483648,
