@@ -16,6 +16,7 @@ import (
 	"time"
 
 	ggr "github.com/aerokube/ggr/config"
+	gorillaws "github.com/gorilla/websocket"
 	"github.com/mafredri/cdp"
 	"github.com/mafredri/cdp/rpcc"
 	"github.com/qa-guru/selenoid/config"
@@ -1129,6 +1130,24 @@ func TestDevtools(t *testing.T) {
 
 		sessions.Remove(sess["sessionId"])
 		queue.Release()
+	})
+}
+
+func TestDevtoolsMissingSession(t *testing.T) {
+	t.Run("ws upgrade on missing devtools session is accepted then closed cleanly", func(t *testing.T) {
+		u := fmt.Sprintf("ws://%s/devtools/missing-session-id/page", srv.Listener.Addr().String())
+		conn, _, err := gorillaws.DefaultDialer.Dial(u, http.Header{"Origin": []string{"http://localhost"}})
+		assert.NoError(t, err)
+		defer conn.Close()
+		_, _, err = conn.ReadMessage()
+		closeErr, ok := err.(*gorillaws.CloseError)
+		assert.True(t, ok)
+		assert.Equal(t, gorillaws.CloseNormalClosure, closeErr.Code)
+	})
+	t.Run("GET on missing devtools session still returns 404", func(t *testing.T) {
+		rsp, err := http.Get(With(srv.URL).Path("/devtools/missing-session-id/page"))
+		assert.NoError(t, err)
+		assert.Equal(t, rsp.StatusCode, http.StatusNotFound)
 	})
 }
 

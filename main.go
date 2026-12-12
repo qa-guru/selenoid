@@ -536,7 +536,7 @@ func handler() http.Handler {
 	root.HandleFunc(paths.Sessions, sessionsList)
 	root.HandleFunc(paths.Download, reverseProxy(func(sess *session.Session) string { return sess.HostPort.Fileserver }, "DOWNLOADING_FILE"))
 	root.HandleFunc(paths.Clipboard, reverseProxy(func(sess *session.Session) string { return sess.HostPort.Clipboard }, "CLIPBOARD"))
-	root.HandleFunc(paths.Devtools, reverseProxy(func(sess *session.Session) string { return sess.HostPort.Devtools }, "DEVTOOLS"))
+	root.HandleFunc(paths.Devtools, devtools)
 	if enableFileUpload {
 		root.HandleFunc(paths.File, fileUpload)
 	}

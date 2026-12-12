@@ -883,6 +883,34 @@ func splitRequestPath(p string) (string, string) {
 	return fragments[2], slash + strings.Join(fragments[3:], slash)
 }
 
+// devtools proxies a live session to its container devtools port. A
+// websocket request on a missing session (or on a session without a
+// devtools port) still completes the upgrade and is then closed cleanly —
+// the same upgrade-first behavior as /vnc/ and /logs/. A 404 handshake
+// failure is printed as a console error by every watching browser, and
+// live viewers attaching to very short sessions inevitably land
+// post-mortem.
+func devtools(w http.ResponseWriter, r *http.Request) {
+	sid, _ := splitRequestPath(r.URL.Path)
+	sess, ok := sessions.Get(sid)
+	if ok && sess.HostPort.Devtools != "" {
+		reverseProxy(func(sess *session.Session) string { return sess.HostPort.Devtools }, "DEVTOOLS")(w, r)
+		return
+	}
+	if strings.EqualFold(r.Header.Get("Upgrade"), "websocket") &&
+		strings.Contains(strings.ToLower(r.Header.Get("Connection")), "upgrade") {
+		requestId := serial()
+		if ok {
+			log.Printf("[%d] [DEVTOOLS_NOT_ENABLED] [%s]", requestId, sid)
+		} else {
+			log.Printf("[%d] [SESSION_NOT_FOUND] [%s]", requestId, sid)
+		}
+		websocket.Handler(func(wsconn *websocket.Conn) { _ = wsconn.Close() }).ServeHTTP(w, r)
+		return
+	}
+	reverseProxy(func(sess *session.Session) string { return sess.HostPort.Devtools }, "DEVTOOLS")(w, r)
+}
+
 func fileUpload(w http.ResponseWriter, r *http.Request) {
 	var jsonRequest struct {
 		File []byte `json:"file"`
